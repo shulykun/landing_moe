@@ -1,0 +1,23 @@
+# секреты
+.env
+*.env
+
+# виртуалка и питон
+.venv/
+__pycache__/
+*.pyc
+
+# заявки клиентов — НЕ в гит
+storage/leads/
+storage/spam/
+
+# бэкапы
+*.tgz
+*.tar.gz
+*.bak_*
+*.bak-*
+_orphans/
+
+# служебное
+*.log
+.DS_Store
