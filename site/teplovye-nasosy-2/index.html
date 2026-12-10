@@ -160,14 +160,38 @@ p{margin:0 0 1em}
 .case p{font-size:14px;color:var(--muted);margin:0}
 
 /* Models */
-.models{display:grid;grid-template-columns:1fr;gap:18px}
+.models{display:flex;flex-wrap:wrap;gap:18px}
+.models > .model{flex:1 1 100%;min-width:0}
+.models > .model[data-kind="extra"]{order:5}
+.models > .model.model--dim{order:2}
+.models > .model.model--match{order:1}
+@media(min-width:900px){.models > .model{flex:1 1 calc(33.333% - 12px);max-width:calc(33.333% - 12px)}}.models>.model{order:0}
 @media(min-width:820px){.models{grid-template-columns:repeat(3,1fr)}}
-.model{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
+.model{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
 .model-tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--ice);color:var(--blue);margin-bottom:12px}
 .model-tag--cold{background:#fff1ec;color:#b63e17}
+.model-tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.model-tag-row + .model-tag-row{margin-top:-6px}
+.model-tag-row .model-tag{margin-bottom:0}
 .model-tag--c25{background:#eef2f6;color:#46586a}
+.model-tag--c30{background:#e8f0fb;color:#1d4a7a}
+.model-tag--c20{background:#e6f4ff;color:#0b5896}
+.model-tag--c15{background:#eaf3ea;color:#2f6b3a}
+.model-tag--onoff{background:#f3eef8;color:#5b3d8a}
+.model-tag--black{background:#eceff2;color:#222d38}
+.model-tag--white{background:#f3f5f7;color:#4b5a68}
+.model-tag--gold{background:#fbf3e2;color:#8a6114}
+.model-tag--silver{background:#eff1f4;color:#57616c}
+
+.model-tag--heats{background:#e9f7ef;color:#148a4a}
+.models.has-active-filter > .model--dim{opacity:.32;filter:grayscale(.85);box-shadow:none;transition:opacity .25s,filter .25s}
+.model-tag--promo{background:#fff0f0;color:#c0242c;border:1px solid #f3c2c5}
+.model--promo{border-color:#f0b8bc;box-shadow:0 10px 30px rgba(192,36,44,.10)}
+.model--promo::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.model{position:relative}
 .model h3{font-size:20px;margin-bottom:4px}
 .model .model-sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.model .model-sub .sub2{display:block;white-space:nowrap;font-size:12px;opacity:.9}
 .spec{list-style:none;padding:0;margin:0 0 16px;font-size:14px}
 .spec li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
 .spec li:last-child{border-bottom:0}
@@ -178,6 +202,10 @@ p{margin:0 0 1em}
 .model-photo--img{padding:0;background:#fff;border:1px solid var(--line);overflow:hidden}
 .model-photo--img img{width:100%;height:100%;object-fit:contain;display:block;padding:10px;background:#fff}
 .model .btn{margin-top:auto}
+.model-actions{display:grid;gap:8px;margin-top:auto}
+.model-actions .btn{margin-top:0;text-align:center}
+.model-link{display:inline-block;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:2px;padding:2px 0;width:fit-content;margin:0 auto}
+.model-link:hover{color:var(--navy)}
 .models-note{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
 
 /* Power calc */
@@ -370,13 +398,13 @@ body{padding-bottom:76px}
   .usp span{font-size:13px}
   /* сценарии — свайп-лента */
   /* фон раздела выходит до края экрана, содержимое — с отступом 18px */
-  .cases,.models{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;
+  .cases,.models{display:flex;grid-template-columns:initial;width:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;
     margin-left:-18px;margin-right:-18px;padding:0 18px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .cases::-webkit-scrollbar{display:none}
-  .cases .case{flex:0 0 78%;scroll-snap-align:start;padding:14px}
+  .cases .case{width:min(78%,340px);flex:0 0 auto;max-width:calc(100% - 20px);min-width:0;box-sizing:border-box;overflow-wrap:anywhere;scroll-snap-align:start;padding:14px}
   .case p{font-size:14px}
   .models::-webkit-scrollbar{display:none}
-  .models .model{flex:0 0 84%;scroll-snap-align:start;padding:16px}
+  .models .model{width:min(84%,420px);flex:0 0 auto;min-width:0;box-sizing:border-box;scroll-snap-align:start;padding:16px}
   .swipe-hint{display:block;font-size:13px;color:var(--muted);margin:0 0 10px}
   /* калькулятор */
   .calc-form,.calc-result{padding:16px}
@@ -482,6 +510,31 @@ body{padding-bottom:76px}
   .calc-inline-form{flex-direction:column}
   .calc-inline-form .btn{width:100%}
 }
+/* компактные фильтры моделей */
+.model-filter{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:0 0 14px}
+.model-filter__btn{font:inherit;font-size:12.5px;font-weight:600;line-height:1.1;min-height:34px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;text-align:center;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.model-filter__btn:hover{border-color:var(--blue);color:var(--blue)}
+.model-filter__btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.model-filter__btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.model-filter__btn--promo{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(232,86,42,.22);order:-1}
+.model-filter__btn--promo:hover{background:var(--accent-2);border-color:var(--accent-2);color:#fff}
+.model-filter__btn--promo[aria-pressed="true"]{background:var(--accent-2);border-color:var(--accent-2);color:#fff;box-shadow:inset 0 2px 6px rgba(0,0,0,.22)}
+.model-filter__btn--promo:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.model-filter__label{flex:0 0 auto;align-self:center;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 2px 0 4px}
+.model-filter__sep{display:none}
+@media(max-width:640px){.model-filter{gap:6px;margin:0 0 12px}.model-filter__btn{min-height:32px;font-size:12px;padding:0 11px}}
+/* форма прямо в карточке модели */
+.model-actions--form{display:block;margin-top:auto}
+.model-form{display:grid;grid-template-columns:1fr auto;gap:6px;margin:0}
+.model-form input[type=tel]{font:inherit;font-size:15px;min-width:0;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff;color:var(--text)}
+.model-form input[type=tel]:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.model-form input[type=tel].is-err{border-color:#d33;background:#fff7f7}
+.model-form .btn{min-height:40px;padding:0 14px;font-size:14px;white-space:nowrap;margin:0}
+.model-form__note{grid-column:1/-1;font-size:11px;line-height:1.35;color:var(--muted);margin:2px 0 0}
+.model-form__msg{grid-column:1/-1;font-size:13px;margin:4px 0 0;padding:7px 10px;border-radius:var(--radius-sm);display:none}
+.model-form__msg.ok{display:block;background:#e9f7ef;color:var(--ok)}
+.model-form__msg.err{display:block;background:#fdecec;color:#b3261e}
+
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -730,7 +783,7 @@ body{padding-bottom:76px}
       </div>
       <dl class="expert-stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 0;padding:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px">
         <div><dt style="font-size:20px;font-weight:800;color:#fff">С 2010</dt><dd style="margin:2px 0 0;font-size:13px;color:#9fb6cc">На рынке климата</dd></div>
-        <div><dt style="font-size:20px;font-weight:800;color:#fff">100+</dt><dd style="margin:2px 0 0;font-size:13px;color:#9fb6cc">Установок</dd></div>
+        <div><dt style="font-size:20px;font-weight:800;color:#fff">1000+</dt><dd style="margin:2px 0 0;font-size:13px;color:#9fb6cc">Установок</dd></div>
         <div><dt style="font-size:20px;font-weight:800;color:#fff">5 лет</dt><dd style="margin:2px 0 0;font-size:13px;color:#9fb6cc">Гарантия на оборудование</dd></div>
       </dl>
     </div>
@@ -747,7 +800,7 @@ body{padding-bottom:76px}
     </div>
     <p class="swipe-hint">Смахните — ещё площадки →</p>
     <div class="cases">
-      <article class="case"><div class="case-ico" aria-hidden="true">🌿</div><h3>Зимний сад</h3><p>Держит 16–20 °C круглый год, воздух не сушит.</p></article>
+      <article class="case"><div class="case-ico" aria-hidden="true">🌿</div><h3>Зимний сад</h3><p>Держит тепло круглый год, воздух не сушит.</p></article>
       <article class="case"><div class="case-ico" aria-hidden="true">🍅</div><h3>Теплица</h3><p>Плюс не уходит в минус, сезон длиннее. Считаем потери через стекло — там основное.</p></article>
       <article class="case"><div class="case-ico" aria-hidden="true">🚗</div><h3>Гараж</h3><p>Греет быстро, открытого огня нет. Удобно, если в гараже хранится топливо.</p></article>
       <article class="case"><div class="case-ico" aria-hidden="true">🏡</div><h3>Дача</h3><p>Включается с телефона по дороге, к приезду уже тепло.</p></article>
@@ -761,104 +814,13 @@ body{padding-bottom:76px}
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Модели</span>
-      <h2>Инверторные модели для холодного климата</h2>
-      <p>Семь брендов с обогревом до −30 °C и одна модель до −25 °C — если морозы мягче. Цен на сайте нет: считаем под ваш объект вместе с доставкой.</p>
+      <h2>Какие модели ставим</h2>
+      <p>От базовых серий до инверторных тепловых насосов с обогревом до −30 °C. Фото фронтальные, характеристики по данным производителя. Подбор мощности — по площади, стороне света и остеклению. Цен на сайте нет: считаем под ваш объект вместе с доставкой.</p>
     </div>
 
     <p class="swipe-hint">Смахните — ещё модели →</p>
-    <div class="models">
-      <article class="model">
-        <span class="model-tag model-tag--cold">Холодный климат</span>
-        <h3>Kentatsu Tokachi</h3>
-        <p class="model-sub">09 / 12 / 18 / 24 · до 25 м²</p>
-        <div class="model-photo model-photo--img"><img src="img/kentatsu.jpeg" alt="Kentatsu Tokachi — инверторная сплит-система с обогревом до −30 °C" loading="lazy" decoding="async" width="600" height="338"></div>
-        <ul class="spec">
-          <li><span>Обогрев</span><span>до −30 °C</span></li><li><span>Охлаждение</span><span>до +52 °C</span></li><li><span>Класс</span><span>A++ / A++</span></li><li><span>SCOP</span><span>4,7</span></li><li><span>Шум</span><span>от 25 дБ</span></li><li><span>Теплопроизв.</span><span>3,5 кВт ном. (6,2 макс)</span></li>
-        </ul>
-        <a class="btn btn-secondary btn-block" href="#lead" data-model="Kentatsu Tokachi" data-goal="hp_cta_model">Узнать цену</a>
-      </article>
-      <article class="model">
-        <span class="model-tag model-tag--cold">Холодный климат</span>
-        <h3>TOSOT Synergy</h3>
-        <p class="model-sub">T09 / T12 / T18</p>
-        <div class="model-photo model-photo--img"><img src="img/tosot-synergy.jpeg" alt="TOSOT Synergy — инверторная сплит-система с обогревом до −30 °C" loading="lazy" decoding="async" width="600" height="338"></div>
-        <ul class="spec">
-          <li><span>Обогрев</span><span>−30…+24 °C</span></li><li><span>Охлаждение</span><span>−18…+43 °C</span></li><li><span>Класс</span><span>до A+++ / A+++</span></li><li><span>Шум</span><span>от 21 дБ</span></li><li><span>Управление</span><span>Wi-Fi</span></li><li><span>Зимний режим</span><span>подогрев картера и поддона</span></li>
-        </ul>
-        <a class="btn btn-secondary btn-block" href="#lead" data-model="TOSOT Synergy" data-goal="hp_cta_model">Узнать цену</a>
-      </article>
-
-      <article class="model">
-        <span class="model-tag model-tag--c25">До −25 °C</span>
-        <h3>TOSOT Clivia Deluxe</h3>
-        <p class="model-sub">T09 / T12 / T18 · для мягкой зимы</p>
-        <div class="model-photo model-photo--img"><img src="img/tosot-clivia.jpeg" alt="TOSOT Clivia Deluxe — инверторная сплит-система, обогрев до −25 °C" loading="lazy" decoding="async" width="600" height="283"></div>
-        <ul class="spec">
-          <li><span>Обогрев</span><span>до −25 °C</span></li><li><span>Охлаждение</span><span>до +43 °C</span></li><li><span>Класс</span><span>до A+++ охл. / A++ обогр.</span></li><li><span>Шум</span><span>от 19 дБ</span></li><li><span>Управление</span><span>Wi-Fi</span></li><li><span>Очистка</span><span>ионизация + УФ-лампа</span></li>
-        </ul>
-        <a class="btn btn-secondary btn-block" href="#lead" data-model="TOSOT Clivia Deluxe" data-goal="hp_cta_model">Узнать цену</a>
-      </article>
-      <article class="model">
-        <span class="model-tag model-tag--cold">Холодный климат</span>
-        <h3>LESSAR Stella</h3>
-        <p class="model-sub">09 / 12 / 18 / 24</p>
-        <div class="model-photo model-photo--img"><img src="img/lessar-stella.jpeg" alt="LESSAR Stella — инверторная сплит-система с обогревом до −30 °C" loading="lazy" decoding="async" width="600" height="338"></div>
-        <ul class="spec">
-          <li><span>Обогрев</span><span>до −30 °C</span></li><li><span>Охлаждение</span><span>до +50 °C</span></li><li><span>Класс</span><span>A+++ охл. / A++ обогр</span></li><li><span>Шум</span><span>от 18,5 дБ</span></li><li><span>Управление</span><span>Wi-Fi, Алиса</span></li><li><span>Зимний режим</span><span>ЭРВ, подогрев поддона</span></li>
-        </ul>
-        <a class="btn btn-secondary btn-block" href="#lead" data-model="LESSAR Stella" data-goal="hp_cta_model">Узнать цену</a>
-      </article>
-      <article class="model">
-        <span class="model-tag model-tag--cold">Холодный климат</span>
-        <h3>MIDEA HeatForce</h3>
-        <p class="model-sub">09 / 12 / 18 / 24 · до 25 м²</p>
-        <div class="model-photo model-photo--img"><img src="img/midea.jpeg" alt="MIDEA HeatForce — инверторная сплит-система с обогревом до −30 °C" loading="lazy" decoding="async" width="600" height="338"></div>
-        <ul class="spec">
-          <li><span>Обогрев</span><span>−30…+24 °C</span></li><li><span>Охлаждение</span><span>−15…+50 °C</span></li><li><span>Класс</span><span>A++ обогр.</span></li><li><span>SCOP</span><span>4,6</span></li><li><span>Шум</span><span>от 21 дБ</span></li><li><span>Теплопроизв.</span><span>3,22 кВт ном. (4,39 макс)</span></li>
-        </ul>
-        <a class="btn btn-secondary btn-block" href="#lead" data-model="MIDEA HeatForce" data-goal="hp_cta_model">Узнать цену</a>
-      </article>
-      <article class="model">
-        <span class="model-tag model-tag--cold">Холодный климат</span>
-        <h3>DAICHI Evolution Inverter</h3>
-        <p class="model-sub">EVO25 · до 25 м²</p>
-        <div class="model-photo model-photo--img"><img src="img/daichi.jpeg" alt="DAICHI Evolution Inverter — инверторная сплит-система с обогревом до −30 °C" loading="lazy" decoding="async" width="600" height="338"></div>
-        <ul class="spec">
-          <li><span>Обогрев</span><span>до −30 °C</span></li><li><span>Охлаждение</span><span>−18…+52 °C</span></li><li><span>Класс</span><span>A++ обогр.</span></li><li><span>SCOP</span><span>4,7</span></li><li><span>Шум</span><span>от 25 дБ</span></li><li><span>Теплопроизв.</span><span>3,5 кВт ном. (6,2 макс)</span></li>
-        </ul>
-        <a class="btn btn-secondary btn-block" href="#lead" data-model="DAICHI Evolution Inverter" data-goal="hp_cta_model">Узнать цену</a>
-      </article>
-      <article class="model">
-        <span class="model-tag model-tag--cold">Холодный климат</span>
-        <h3>BALLU Ice Peak DC</h3>
-        <p class="model-sub">BSPKI-10 / 13 / 18 / 24 · до 29 м²</p>
-        <div class="model-photo model-photo--img"><img src="img/ballu.webp" alt="BALLU Ice Peak DC — инверторная сплит-система с обогревом до −30 °C" loading="lazy" decoding="async" width="600" height="338"></div>
-        <ul class="spec">
-          <li><span>Обогрев</span><span>до −30 °C</span></li><li><span>Охлаждение</span><span>до +50 °C</span></li><li><span>Шум</span><span>от 19 дБ</span></li><li><span>Гарантия</span><span>5 лет</span></li><li><span>Теплопроизв.</span><span>3,22 кВт ном. (4,4 макс)</span></li><li><span>Для зимы</span><span>подогрев поддона</span></li>
-        </ul>
-        <a class="btn btn-secondary btn-block" href="#lead" data-model="BALLU Ice Peak DC" data-goal="hp_cta_model">Узнать цену</a>
-      </article>
-      <article class="model">
-        <span class="model-tag model-tag--cold">Холодный климат</span>
-        <h3>ROYAL CLIMA Felicita Heat Pump</h3>
-        <p class="model-sub">RCI-FHE75HN · тепловой насос, до 72 м²</p>
-        <div class="model-photo model-photo--img"><img src="img/royal-clima.webp" alt="ROYAL CLIMA FELICITA HEAT PUMP RCI-FHE75HN — инверторная сплит-система с обогревом до −30 °C" loading="lazy" decoding="async" width="600" height="366"></div>
-        <ul class="spec">
-          <li><span>Обогрев</span><span>до −30 °C</span></li><li><span>Охлаждение</span><span>по карточке поставщика</span></li><li><span>Класс</span><span>A++ / A+++</span></li><li><span>Шум</span><span>от 18,2 дБ</span></li><li><span>Гарантия</span><span>36+24 мес.</span></li><li><span>Для зимы</span><span>подогрев поддона</span></li>
-        </ul>
-        <a class="btn btn-secondary btn-block" href="#lead" data-model="ROYAL CLIMA Felicita Heat Pump RCI-FHE75HN" data-goal="hp_cta_model">Узнать цену</a>
-      </article>
-      <article class="model">
-        <span class="model-tag">Под большой объект</span>
-        <h3>Подбор</h3>
-        <p class="model-sub">когда одного блока мало</p>
-        <div class="model-photo" role="img" aria-label="Вариант подбора по объекту">2–3 блока или мультисплит<br>подбор по теплопотерям</div>
-        <ul class="spec">
-          <li><span>Вариант</span><span>2–3 блока или мультисплит</span></li><li><span>Когда</span><span>площадь от 60–70 м² или стеклянные стены</span></li><li><span>Расчёт</span><span>по теплопотерям помещения</span></li><li><span>Что учтём</span><span>ориентация, остекление, ворота</span></li><li><span>Документы</span><span>спецификация + схема трасс</span></li><li><span>Цена</span><span>по объекту</span></li>
-        </ul>
-        <a class="btn btn-secondary btn-block" href="#lead" data-model="Подбор под объект" data-goal="hp_cta_model">Посчитать мой объект</a>
-      </article>
-    </div>
+    <div class="model-filter" data-models-filter data-inline-form role="group" aria-label="Сортировка моделей"></div>
+    <div class="models" data-models-src></div>
     <p class="models-note">Характеристики — по данным производителей. Фактическая производительность на обогрев зависит от температуры на улице.</p>
   </div>
 </section>
@@ -965,7 +927,20 @@ body{padding-bottom:76px}
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="section" id="faq">
+      <section class="section section--alt" id="kentatsu-models"><div class="container"><h2 class="section-title">Модель Kentatsu для больших площадей</h2><p class="section-lead">On/Off комплект мощностью 10 кВт — подойдёт для зала, кафе или офиса до 100 м²</p><div class="models">
+      <article class="model" data-kind="onoff">
+              <div class="model-tag-row"><span class="model-tag model-tag--onoff">On/Off −7 °C</span><span class="model-tag">R410A</span></div>
+              <h3>Kentatsu Naomi 105 (Наоми)</h3>
+              <p class="model-sub">105 · до 100 м² · 10 кВт</p>
+              <div class="model-photo model-photo--img"><img src="img/kentatsu-naomi.jpg" alt="Kentatsu Naomi KSGN105HFAN1 — on/off сплит-система 10 кВт, обогрев до −7 °C" loading="lazy" decoding="async" width="600" height="450"></div>
+              <ul class="spec">
+                <li><span>Мощность</span><span>10 / 10,8 кВт</span></li><li><span>Обогрев</span><span>до −7 °C</span></li><li><span>Охлаждение</span><span>до +43 °C</span></li><li><span>Класс</span><span>B / B</span></li><li><span>Шум</span><span>от 42 дБ</span></li><li><span>Гарантия</span><span>3 года</span></li>
+              </ul>
+              <div class="model-actions"><a class="btn btn-secondary btn-block" href="#calculator" data-model="Kentatsu Naomi 105">Узнать вашу цену</a><a class="model-link" href="https://daichi.business/catalog/konditsionirovanie/bytovye_konditsionery/komplekty/KSGN105HFAN1_KSRN105HFAN1/" target="_blank" rel="noopener nofollow" data-model="Kentatsu Naomi 105">Цена на сайте производителя</a></div>
+            </article>
+      </div></div></section>
+      </div>
+      <section class="section" id="faq">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Вопросы</span>
@@ -1618,6 +1593,124 @@ setTxt('rCarrier',r.carrier); setTxt('rDays',r.days);
       try { window.ym(window.__HP_METRIKA_ID__, 'reachGoal', name); } catch(e){}
     }
   }
+})();
+</script>
+<script>
+  (function(){
+  var bar=document.querySelector('[data-models-filter]');
+  var grid=document.querySelector('[data-models-src]');
+  if(!bar||!grid){return;}
+  function allBtns(){return [].slice.call(bar.querySelectorAll('.model-filter__btn'));}
+  function brandOf(el){var h=el.querySelector('h3');return h?h.textContent.trim().split(/\s+/)[0]:'';}
+  function cards(){return [].slice.call(grid.children).filter(function(el){return el.classList.contains('model');});}
+  function kindOf(el){return el.getAttribute('data-kind');}
+  function clearPressed(){allBtns().forEach(function(x){x.setAttribute('aria-pressed','false');});}
+  function reset(){
+    clearPressed();
+    grid.classList.remove('has-active-filter');
+    cards().forEach(function(el){el.classList.remove('model--dim','model--match');});
+  }
+  function apply(matchFn){
+    var list=cards();
+    var hits=list.filter(matchFn);
+    if(!hits.length){reset();return false;}
+    grid.classList.add('has-active-filter');
+    list.forEach(function(el){
+      var on=matchFn(el);
+      el.classList.toggle('model--match',on);
+      el.classList.toggle('model--dim',!on);
+    });
+    hits.concat(list.filter(function(el){return !matchFn(el);})).forEach(function(el,i){
+      if(grid.children[i]!==el){grid.insertBefore(el,grid.children[i]||null);}
+    });
+    return true;
+  }
+  function scrollTop(){
+    var r=grid.getBoundingClientRect();
+    if(r.top<70){window.scrollTo({top:window.scrollY+r.top-80,behavior:'smooth'});}
+  }
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('.model-filter__btn');
+    if(!b||!bar.contains(b)) return;
+    var on=b.getAttribute('aria-pressed')==='true';
+    var sort=b.getAttribute('data-sort'), brand=b.getAttribute('data-brand'), promo=b.getAttribute('data-promo');
+    clearPressed();
+    grid.scrollLeft=0;
+    if(on){reset();return;}
+    b.setAttribute('aria-pressed','true');
+    var ok;
+    if(sort){
+      var key=(sort==='inverter')?'std':sort;
+      ok=apply(function(el){return kindOf(el)===key;});
+    } else if(promo){
+      ok=apply(function(el){return el.hasAttribute('data-promo');});
+    } else if(brand){
+      ok=apply(function(el){return brandOf(el)===brand;});
+    }
+    if(ok){scrollTop();}
+    if(window.__CH_FILTER_GOAL__){try{window.__CH_FILTER_GOAL__('filter_models');}catch(err){}}
+  });
+})();
+</script>
+<script src="../models.js"></script>
+<script src="../models-render.js"></script>
+<script>
+(function(){
+  "use strict";
+  function bindModelForm(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var model=form.getAttribute('data-model')||'';
+      var tel=form.querySelector('input[type=tel]');
+      var msg=form.querySelector('.model-form__msg');
+      var btn=form.querySelector('button[type=submit]');
+      var digits=(tel&&tel.value||'').replace(/\D/g,'');
+      if(!tel||digits.length!==11){
+        if(msg){ msg.className='model-form__msg err'; msg.textContent='Проверьте номер — нужно 11 цифр.'; }
+        if(tel){ tel.classList.add('is-err'); tel.focus(); }
+        return;
+      }
+      if(tel.classList.contains('is-err')) tel.classList.remove('is-err');
+      if(btn){ btn.disabled=true; btn.dataset.orig=btn.textContent; btn.textContent='…'; }
+      var leadModel=document.getElementById('leadModel');
+      if(leadModel) leadModel.value=model;
+      var payload=new FormData();
+      payload.append('phone', tel.value);
+      payload.append('message','[Заявка с карточки модели] Интересует цена · Модель: '+model+' · Страница: '+location.href);
+      payload.append('page', location.href);
+      var utmField=document.getElementById('leadUtm');
+      if(utmField && utmField.value) payload.append('utm', utmField.value);
+      payload.append('source','model_card');
+      var xhr=new XMLHttpRequest();
+      xhr.open('POST', '/sendmail.php', true);
+      xhr.timeout=15000;
+      xhr.onload=function(){
+        var ok=false;
+        try{ ok=JSON.parse(xhr.responseText).success===true; }catch(err){ ok=false; }
+        done(ok);
+      };
+      xhr.onerror=function(){ done(false); };
+      xhr.ontimeout=function(){ done(false); };
+      xhr.send(payload);
+      function done(ok){
+        if(btn){ btn.disabled=false; btn.textContent=btn.dataset.orig||'Узнать цену'; }
+        if(ok){
+          var box=form.parentNode;
+          if(box){ box.innerHTML='<p class="model-form__msg ok" style="display:block">Спасибо! Позвоним с ценой — обычно в течение рабочего дня.</p>'; }
+        } else {
+          if(msg){ msg.className='model-form__msg err'; msg.textContent='Не отправилось. Позвоните: +7 (914) 335-06-75'; }
+        }
+      }
+    });
+    var inp=form.querySelector('input[type=tel]');
+    if(inp) inp.addEventListener('input', function(){ this.classList.remove('is-err'); var m=form.querySelector('.model-form__msg'); if(m&&m.classList.contains('err')) m.className='model-form__msg'; });
+  }
+  function startModelForms(){ document.querySelectorAll('form.model-form').forEach(bindModelForm); }
+  startModelForms();
+  document.addEventListener('DOMContentLoaded', startModelForms);
+  window.addEventListener('load', startModelForms);
+  var src=document.querySelector('[data-models-src]');
+  if(src && window.MutationObserver){ new MutationObserver(startModelForms).observe(src,{childList:true}); }
 })();
 </script>
 </body>
