@@ -548,6 +548,7 @@ body{padding-bottom:76px}
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/109687297" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
+<meta name="ch-source-label" content="[Тепловой насос]">
 </head>
 <body>
 
@@ -1655,63 +1656,84 @@ setTxt('rCarrier',r.carrier); setTxt('rDays',r.days);
 <script src="../models.js"></script>
 <script src="../models-render.js"></script>
 <script>
-(function(){
-  "use strict";
-  function bindModelForm(form){
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      var model=form.getAttribute('data-model')||'';
-      var tel=form.querySelector('input[type=tel]');
-      var msg=form.querySelector('.model-form__msg');
-      var btn=form.querySelector('button[type=submit]');
-      var digits=(tel&&tel.value||'').replace(/\D/g,'');
-      if(!tel||digits.length!==11){
-        if(msg){ msg.className='model-form__msg err'; msg.textContent='Проверьте номер — нужно 11 цифр.'; }
-        if(tel){ tel.classList.add('is-err'); tel.focus(); }
-        return;
-      }
-      if(tel.classList.contains('is-err')) tel.classList.remove('is-err');
-      if(btn){ btn.disabled=true; btn.dataset.orig=btn.textContent; btn.textContent='…'; }
-      var leadModel=document.getElementById('leadModel');
-      if(leadModel) leadModel.value=model;
-      var payload=new FormData();
-      payload.append('phone', tel.value);
-      payload.append('message','[Заявка с карточки модели] Интересует цена · Модель: '+model+' · Страница: '+location.href);
-      payload.append('page', location.href);
-      var utmField=document.getElementById('leadUtm');
-      if(utmField && utmField.value) payload.append('utm', utmField.value);
-      payload.append('source','model_card');
-      var xhr=new XMLHttpRequest();
-      xhr.open('POST', '/sendmail.php', true);
-      xhr.timeout=15000;
-      xhr.onload=function(){
-        var ok=false;
-        try{ ok=JSON.parse(xhr.responseText).success===true; }catch(err){ ok=false; }
-        done(ok);
-      };
-      xhr.onerror=function(){ done(false); };
-      xhr.ontimeout=function(){ done(false); };
-      xhr.send(payload);
-      function done(ok){
-        if(btn){ btn.disabled=false; btn.textContent=btn.dataset.orig||'Узнать цену'; }
-        if(ok){
-          var box=form.parentNode;
-          if(box){ box.innerHTML='<p class="model-form__msg ok" style="display:block">Спасибо! Позвоним с ценой — обычно в течение рабочего дня.</p>'; }
-        } else {
-          if(msg){ msg.className='model-form__msg err'; msg.textContent='Не отправилось. Позвоните: +7 (914) 335-06-75'; }
-        }
-      }
-    });
-    var inp=form.querySelector('input[type=tel]');
-    if(inp) inp.addEventListener('input', function(){ this.classList.remove('is-err'); var m=form.querySelector('.model-form__msg'); if(m&&m.classList.contains('err')) m.className='model-form__msg'; });
+/* Форма прямо в карточке модели: один делегированный обработчик на документ.
+   Карточки рендерит models-render.js, поэтому ловим submit на уровне document. */
+document.addEventListener('submit', function(e){
+  var form = e.target && e.target.closest ? e.target.closest('form.model-form') : null;
+  if(!form) return;
+  e.preventDefault();
+  if(form.dataset.sending === '1') return;
+  var model = form.getAttribute('data-model') || '';
+  var tel = form.querySelector('input[type=tel]');
+  var msg = form.querySelector('.model-form__msg');
+  var btn = form.querySelector('button[type=submit]');
+  var ok = tel && (window.CH_VALID_PHONE ? window.CH_VALID_PHONE(tel.value || '') : true);
+  if(!ok){
+    if(msg){ msg.className='model-form__msg err'; msg.textContent='Проверьте номер — нужно 11 цифр.'; }
+    if(tel){ tel.classList.add('is-err'); tel.focus(); }
+    return;
   }
-  function startModelForms(){ document.querySelectorAll('form.model-form').forEach(bindModelForm); }
-  startModelForms();
-  document.addEventListener('DOMContentLoaded', startModelForms);
-  window.addEventListener('load', startModelForms);
-  var src=document.querySelector('[data-models-src]');
-  if(src && window.MutationObserver){ new MutationObserver(startModelForms).observe(src,{childList:true}); }
-})();
+  if(tel.classList.contains('is-err')) tel.classList.remove('is-err');
+  form.dataset.sending = '1';
+  var orig = btn ? btn.textContent : '';
+  if(btn){ btn.disabled = true; btn.textContent = '…'; }
+
+  var utmField = document.getElementById('leadUtm');
+  var srcTag = document.querySelector('meta[name="ch-source-label"]');
+  var label = (srcTag && srcTag.content) || '[Заявка]';
+  var um = document.getElementById('leadUtm');
+  var payload = new URLSearchParams();
+  payload.set('phone', tel.value);
+  payload.set('message', label + ' Интересует цена · Модель: ' + model +
+    ' · Источник: карточка модели · Страница: ' + location.href);
+  payload.set('page', location.href);
+  payload.set('source', 'model_card');
+  payload.set('model', model);
+  if(utmField && utmField.value) payload.set('utm', utmField.value);
+  payload.set('ts', String(Math.floor(Date.now()/1000))); // сервер ждёт секунды, не мс
+  payload.set('website', '');
+
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', '/sendmail.php', true);
+  xhr.timeout = 15000;
+  xhr.onload = function(){
+    var good = false;
+    try{ good = JSON.parse(xhr.responseText).success === true; }catch(err){ good = false; }
+    finish(good);
+  };
+  xhr.onerror = function(){ finish(false); };
+  xhr.ontimeout = function(){ finish(false); };
+  xhr.send(payload);
+
+  function finish(good){
+    if(form.dataset.sending !== '1') return;
+    delete form.dataset.sending;
+    if(btn){ btn.disabled = false; btn.textContent = orig; }
+    if(good){
+      if(window.ym && window.__HP_METRIKA_ID__){
+        try{ window.ym(window.__HP_METRIKA_ID__, 'reachGoal', 'hp_model_card_submit', {model:model}); }catch(err){}
+      }
+      var box = form.parentNode;
+      if(box){
+        box.innerHTML = '<p class="model-form__msg ok" role="status" aria-live="polite" style="display:block">Спасибо! Позвоним с ценой — обычно в течение рабочего дня.</p>';
+      }
+    } else {
+      if(msg){ msg.className='model-form__msg err'; msg.textContent='Не отправилось. Позвоните: +7 (914) 335-06-75'; }
+      if(window.ym && window.__HP_METRIKA_ID__){
+        try{ window.ym(window.__HP_METRIKA_ID__, 'reachGoal', 'hp_model_card_error', {model:model}); }catch(err){}
+      }
+    }
+  }
+});
+document.addEventListener('input', function(e){
+  var t = e.target;
+  if(!t || !t.type || t.type !== 'tel') return;
+  var form = t.closest && t.closest('form.model-form');
+  if(!form) return;
+  t.classList.remove('is-err');
+  var m = form.querySelector('.model-form__msg');
+  if(m && m.classList.contains('err')) m.className = 'model-form__msg';
+});
 </script>
 </body>
 </html>
