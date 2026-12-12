@@ -184,6 +184,21 @@ function initPhoneMask() {
     });
 }
 
+// Единая отправка цели в Метрику. Только те цели, которые заведены в счётчике.
+function hpGoal(name, params) {
+    try {
+        if (typeof ym === 'function') ym(109687297, 'reachGoal', name, params || {});
+    } catch (e) {}
+}
+
+// Детализация: тем же событием уходит ВТОРАЯ цель — её имя и есть категория/действие.
+// Так они видны в Метрике как обычные цели, без мусора внутри основной цели.
+function hpDetail(category, action, label) {
+    var n = 'hp_' + String(category || '').toLowerCase().replace(/[^a-z0-9]+/g, '_') +
+            '_' + String(action || '').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    hpGoal(n, { label: label || '' });
+}
+
 // Form submission handler
 function handleFormSubmit(formId, formData) {
     const formEl = document.getElementById(formId);
@@ -203,13 +218,14 @@ function handleFormSubmit(formId, formData) {
     }
 
     // Отправка на свой PHP-обработчик
-    fetch('/sendmail.php', {
+    fetch('/api/lead', {
         method: 'POST',
         body: payload
     })
     .then(function(res) { return res.json(); })
     .then(function(data) {
         if (data.success) {
+            hpGoal('hp_form_submit', {form: formId});
             showSuccessMessage(formId);
         } else {
             alert('Ошибка отправки: ' + (data.error || 'попробуйте позже'));
@@ -217,6 +233,7 @@ function handleFormSubmit(formId, formData) {
     })
     .catch(function(err) {
         console.error('Send error:', err);
+        hpGoal('hp_form_submit', {form: formId, fallback: 'whatsapp'});
         // Фолбэк: открыть WhatsApp
         var msg = 'Здравствуйте! Хочу получить расчёт.\n' + message + '\nТелефон: ' + phone;
         window.open('https://wa.me/79143350675?text=' + encodeURIComponent(msg), '_blank');
@@ -472,13 +489,9 @@ function trackEvent(category, action, label) {
         });
     }
     
-    // Yandex Metrica
-    if (typeof ym !== 'undefined') {
-        ym(109687297, 'reachGoal', action, {
-            category: category,
-            label: label
-        });
-    }
+    // Yandex Metrica: детализация уходит отдельными целями hp_<категория>_<действие>.
+    // Раньше шло сырым action и падало мимо счётчика (Submit, Click, Page Load).
+    hpDetail(category, action, label);
     
     console.log('Event tracked:', { category, action, label });
 }
@@ -518,9 +531,7 @@ document.querySelectorAll('a[target="_blank"]').forEach(link => {
                 break;
             }
         }
-        if (typeof ym === 'function') {
-            ym(109687297, 'hit', '/external/' + brand);
-        }
+        hpGoal('hp_external_' + brand, { href: link.href });
         trackEvent('External Link', brand, link.href);
     });
 });
@@ -531,9 +542,8 @@ window.addEventListener('load', () => {
         const perfData = window.performance.timing;
         const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart;
         console.log('Page load time:', pageLoadTime, 'ms');
-
-        // Track page load time
-        trackEvent('Performance', 'Page Load', Math.round(pageLoadTime));
+        // Не шлём в Метрику: скорость страницы Метрика меряет сама,
+        // а load-событие давало ложные «конверсии» hp_performance_page_load. 
     }
 });
 
@@ -710,7 +720,7 @@ var calcState = { inverter: null, area: 35, budget: null };
 
 var budgetBrands = {
     ultra: {
-        label: 'Ультра-бюджет',
+        label: 'Базовый',
         desc: 'Самый доступный вариант. Можем подобрать ещё бюджетнее — AXIOMA и аналоги.',
         brands: ['dahaci']
     },
@@ -794,7 +804,7 @@ function showCalcResult() {
     var modelsEl = document.getElementById('calcResultModels');
     if (modelsEl) {
         modelsEl.innerHTML =
-            '<p class="calc-result-text">Оставьте номер — мы пришлём расчёт с подходящими моделями и ценами.</p>';
+            '<p class="calc-result-text">Оставьте номер — подберём модели под вашу площадь, стоимость монтажа назовём на замере.</p>';
     }
 
     document.getElementById('calcResult').classList.remove('hidden');
@@ -898,15 +908,14 @@ document.addEventListener('DOMContentLoaded', function() {
         formData.append('message', msg);
         formData.append('page', window.location.href);
         
-        fetch('/sendmail.php', { method: 'POST', body: formData })
+        fetch('/api/lead', { method: 'POST', body: formData })
             .then(function(r) { return r.json(); })
             .then(function(data) {
                 inlineForm.innerHTML = '<p class="calc-success">✔ Спасибо! Мы свяжемся с вами в течение часа.</p>';
-                if (typeof ym === 'function') {
-                    ym(109687297, 'reachGoal', 'calc_submit');
-                }
+                hpGoal('hp_form_submit', {form: 'calcInlineForm'});
             })
             .catch(function() {
+                hpGoal('hp_form_submit', {form: 'calcInlineForm', fallback: 'whatsapp'});
                 // Фолбэк: WhatsApp
                 var msg = 'Здравствуйте! Хочу получить расчёт. ' + msg + ' Телефон: ' + phone;
                 window.open('https://wa.me/79143350675?text=' + encodeURIComponent(msg), '_blank');

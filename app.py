@@ -23,7 +23,11 @@ import json
 import os
 import re
 import secrets
+import smtplib
+import threading
 import time
+from email.message import EmailMessage
+from email.utils import formatdate
 from datetime import datetime, timezone
 
 import requests
@@ -59,8 +63,20 @@ load_env()
 
 TG_TOKEN = os.environ.get("TG_TOKEN", "")
 TG_CHAT_IDS = [c.strip() for c in os.environ.get("TG_CHAT_IDS", "").split(",") if c.strip()]
+# SOCKS5-прокси для Telegram: с этого сервера api.telegram.org напрямую
+# недоступен (Network is unreachable). Пусто = ходим напрямую.
+TG_PROXY = os.environ.get("TG_PROXY", "").strip()
 LEADS_USER = os.environ.get("LEADS_USER", "admin")
 LEADS_PASSWORD = os.environ.get("LEADS_PASSWORD", "")
+
+# Почта. Если SMTP_USER/SMTP_PASS заданы — уведомления уходят письмом.
+# Пароль — пароль приложения, не основной пароль ящика.
+SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.yandex.ru")
+SMTP_PORT = int(os.environ.get("SMTP_PORT", "465") or 465)
+SMTP_USER = os.environ.get("SMTP_USER", "")
+SMTP_PASS = os.environ.get("SMTP_PASS", "")
+SMTP_FROM = os.environ.get("SMTP_FROM", "") or SMTP_USER
+MAIL_TO = [a.strip() for a in os.environ.get("MAIL_TO", "").split(",") if a.strip()]
 
 app = Flask(__name__, static_folder=None)
 app.config["MAX_CONTENT_LENGTH"] = MAX_BODY
@@ -128,16 +144,61 @@ def _tg_notify(lead):
     text += "\n\nID: <code>" + lead["id"] + "</code>"
 
     url = "https://api.telegram.org/bot%s/sendMessage" % TG_TOKEN
+    proxies = None
+    if TG_PROXY:
+        proxies = {"http": TG_PROXY, "https": TG_PROXY}
     for chat_id in TG_CHAT_IDS:
         try:
-            requests.post(url, data={
+            r = requests.post(url, data={
                 "chat_id": chat_id,
                 "text": text,
                 "parse_mode": "HTML",
                 "disable_web_page_preview": True,
-            }, timeout=10)
+            }, timeout=15, proxies=proxies)
+            if r.status_code != 200:
+                app.logger.error("tg: %s статус %s: %s",
+                                 chat_id, r.status_code, r.text[:200])
         except Exception as e:
             app.logger.error("tg: ошибка отправки %s: %s", chat_id, e)
+
+
+def _mail_notify(lead):
+    """Уведомление письмом. Ошибки не роняют заявку."""
+    if not (SMTP_USER and SMTP_PASS and MAIL_TO):
+        return
+    body = ["Новая заявка с сайта Climate Hall", ""]
+    body.append("Телефон: %s" % lead["phone"])
+    if lead.get("message"):
+        body.append("Сообщение: %s" % lead["message"][:500])
+    if lead.get("page"):
+        body.append("Страница: %s" % lead["page"][:200])
+    if lead.get("source"):
+        body.append("Источник: %s" % lead["source"])
+    if lead.get("utm"):
+        body.append("UTM: %s" % lead["utm"][:300])
+    body.append("Время: %s" % datetime.now(timezone.utc).strftime("%d.%m.%Y %H:%M UTC"))
+    body.append("ID: %s" % lead["id"])
+
+    msg = EmailMessage()
+    msg["Subject"] = "Заявка с сайта: %s" % lead["phone"]
+    msg["From"] = SMTP_FROM
+    msg["To"] = ", ".join(MAIL_TO)
+    msg["Date"] = formatdate(localtime=False)
+    msg.set_content("\n".join(body))
+
+    try:
+        if SMTP_PORT == 465:
+            with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=15) as s:
+                s.login(SMTP_USER, SMTP_PASS)
+                s.send_message(msg)
+        else:
+            with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15) as s:
+                s.starttls()
+                s.login(SMTP_USER, SMTP_PASS)
+                s.send_message(msg)
+        app.logger.info("mail: заявка %s отправлена на %s", lead["id"], ",".join(MAIL_TO))
+    except Exception as e:
+        app.logger.error("mail: ошибка отправки %s: %s", lead["id"], e)
 
 
 def _check_auth():
@@ -166,16 +227,78 @@ def healthz():
 
 
 @app.route("/sendmail.php", methods=["POST", "OPTIONS"])
-@app.route("/api/lead", methods=["POST", "OPTIONS"])
 @app.route("/<path:subdir>/sendmail.php", methods=["POST", "OPTIONS"])
 def sendmail(subdir=None):
-    if request.method == "OPTIONS":
-        r = Response("", 204)
-        r.headers["Access-Control-Allow-Origin"] = "*"
-        r.headers["Access-Control-Allow-Headers"] = "Content-Type"
-        r.headers["Access-Control-Allow-Methods"] = "POST, OPTIONS"
-        return r
+    return _handle_lead()
 
+
+@app.route("/api/lead", methods=["POST", "OPTIONS"])
+def api_lead():
+    """Тот же приём заявки, но ответ уходит ДО уведомлений.
+
+    Уведомления в Telegram идут через SOCKS5-прокси с таймаутом 15 с:
+    если прокси лежит, /sendmail.php держит ответ до 45 секунд, и мобильные
+    браузеры успевают сдаться с «не удалось отправить форму», хотя заявка
+    уже записана. Здесь сначала запись и ответ, потом уведомления в фоне.
+    """
+    if request.method == "OPTIONS":
+        return _lead_cors(Response("", 204))
+
+    result = _accept_lead()
+    if isinstance(result, dict):
+        if result.get("spam"):
+            app.logger.info("lead: спам отсечён, ответ успешный")
+            result = {"success": True}
+        return _lead_cors(jsonify(result), 400 if result.get("error") else 200)
+
+    lead_id, lead = result
+
+    def notify():
+        try:
+            _tg_notify(lead)
+            _mail_notify(lead)
+        except Exception:                      # noqa: BLE001 — фон не должен падать
+            app.logger.exception("lead: уведомления по %s не ушли", lead_id)
+
+    try:
+        threading.Thread(target=notify, daemon=True).start()
+    except Exception:                          # noqa: BLE001
+        notify()
+
+    return _lead_cors(jsonify(success=True, id=lead_id))
+
+
+def _lead_cors(resp, status=None):
+    if status is not None:
+        resp.status_code = status
+    resp.headers["Access-Control-Allow-Origin"] = "*"
+    resp.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    resp.headers["Access-Control-Allow-Methods"] = "POST, OPTIONS"
+    return resp
+
+
+def _handle_lead():
+    if request.method == "OPTIONS":
+        return _lead_cors(Response("", 204))
+
+    result = _accept_lead()
+    if isinstance(result, dict):
+        if result.get("spam"):
+            app.logger.info("lead: спам отсечён, ответ успешный")
+            result = {"success": True}
+        return _lead_cors(jsonify(result), 400 if result.get("error") else 200)
+
+    lead_id, lead = result
+    _tg_notify(lead)
+    _mail_notify(lead)
+    return _lead_cors(jsonify(success=True, id=lead_id))
+
+
+def _accept_lead():
+    """Разбор заявки, антиспам, проверка телефона, запись.
+
+    Возвращает (lead_id, lead) либо (dict_для_json, http_status).
+    """
     ip = _client_ip()
     data = request.form if request.form else (request.get_json(silent=True) or {})
     post = {k: data.get(k) for k in ("website", "ts", "phone", "message")}
@@ -183,7 +306,7 @@ def sendmail(subdir=None):
     is_spam, reason = check_spam(post, ip)
     if is_spam:
         app.logger.info("lead: спам отсечён ip=%s reason=%s", ip, reason)
-        return jsonify(success=True)
+        return {"success": True, "spam": True}
 
     phone_digits = normalize_phone(post.get("phone"))
     if len(phone_digits) == 11 and phone_digits[0] in "78":
@@ -191,7 +314,7 @@ def sendmail(subdir=None):
     elif len(phone_digits) == 10:
         phone = "+7" + phone_digits
     else:
-        return jsonify(success=False, error="Укажите телефон"), 400
+        return ({"success": False, "error": "Укажите телефон"}, 400)
 
     page = _clean(data.get("page"), 500)
     lead = {
@@ -209,11 +332,7 @@ def sendmail(subdir=None):
 
     lead_id = _save_lead(lead)
     app.logger.info("lead: %s %s src=%s", lead_id, phone, lead["source"])
-    _tg_notify(lead)
-
-    resp = jsonify(success=True, id=lead_id)
-    resp.headers["Access-Control-Allow-Origin"] = "*"
-    return resp
+    return lead_id, lead
 
 
 # ---------------------------------------------------------------- admin

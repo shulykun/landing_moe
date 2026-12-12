@@ -1266,13 +1266,12 @@ p{margin:0 0 1em}
   }
 
   /* ---------- Отправка форм ----------
-     Контракт совпадает с существующим лендингом ch.roborumba.com:
-     POST sendmail.php, FormData: phone, message, page (+file).
-     TODO(integration): при самостоятельном хостинге указать абсолютный URL
-     эндпоинта (или развернуть свой sendmail.php), т.к. относительный путь
-     будет резолвиться от текущего домена страницы.
+     POST /api/lead, FormData: phone, message, page, utm, source.
+     PHP на сервере нет: маршрут живёт во Flask (app.py). Этот эндпоинт
+     сначала записывает заявку и отвечает, а письмо и Telegram уходят
+     в фоне — иначе медленный прокси держит ответ и форма «не отправляется».
   */
-  var SEND_URL = '/sendmail.php'; // абсолютный путь от корня — обработчик в Flask
+  var SEND_URL = '/api/lead'; // JSON-эндпоинт Flask: отвечает сразу, уведомления — в фоне
   var MAXLINK = 'https://max.ru/id253811452201_biz';
 
   function buildMessage(form, data){
