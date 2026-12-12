@@ -130,14 +130,9 @@ p{margin:0 0 1em}
 .hero-fact span{font-size:12px;color:#bcd6e8;line-height:1.3;display:block;margin-top:4px}
 .hero-cta-row{display:flex;flex-wrap:wrap;gap:12px}
 .hero-cta-row .btn{flex:1 1 220px}
-.hero-contact-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px;font-size:15px}
-.hero-contact-lbl{color:#bcd6e8}
-.hero-contact-row a{color:#fff;font-weight:650;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.45);padding-bottom:1px}
-.hero-contact-row a:hover{border-bottom-style:solid}
 
 .price-note{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--blue);background:rgba(0,0,0,.03);border-radius:0 8px 8px 0;font-size:13px;line-height:1.5;color:var(--muted)}
 .hero-card .price-note{margin-top:12px;background:rgba(0,0,0,.025)}
-.hero-note{margin-top:10px;font-size:13px;color:#a9c6db}
 .hero-call{margin:18px 0 0;font-size:15px;color:#d7e8f5;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
 .hero-call a{color:#fff;font-weight:800;font-size:22px;letter-spacing:-.01em;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.45)}
 .hero-call a:hover{border-bottom-color:#fff}
@@ -191,7 +186,7 @@ p{margin:0 0 1em}
 .model-tag--silver{background:#eff1f4;color:#57616c}
 
 .model-tag--heats{background:#e9f7ef;color:#148a4a}
-.models .model--dim{display:none!important}
+.models.has-active-filter > .model--dim{opacity:.32;filter:grayscale(.85);box-shadow:none;transition:opacity .25s,filter .25s}
 .model-tag--promo{background:#fff0f0;color:#c0242c;border:1px solid #f3c2c5}
 .model--promo{border-color:#f0b8bc;box-shadow:0 10px 30px rgba(192,36,44,.10)}
 .model--promo::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
@@ -213,16 +208,6 @@ p{margin:0 0 1em}
 .model-actions .btn{margin-top:0;text-align:center}
 .model-link{display:inline-block;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:2px;padding:2px 0;width:fit-content;margin:0 auto}
 .model-link:hover{color:var(--navy)}
-.model-actions--form{display:block;margin-top:auto}
-.model-form{display:grid;grid-template-columns:1fr auto;gap:6px;margin:0}
-.model-form input[type=tel]{font:inherit;font-size:15px;min-width:0;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff;color:var(--text)}
-.model-form input[type=tel]:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
-.model-form input[type=tel].is-err{border-color:#d33;background:#fff7f7}
-.model-form .btn{min-height:40px;padding:0 14px;font-size:14px;white-space:nowrap;margin:0}
-.model-form__note{grid-column:1/-1;font-size:11px;line-height:1.35;color:var(--muted);margin:2px 0 0}
-.model-form__msg{grid-column:1/-1;font-size:13px;margin:4px 0 0;padding:7px 10px;border-radius:var(--radius-sm);display:none}
-.model-form__msg.ok{display:block;background:#e9f7ef;color:var(--ok)}
-.model-form__msg.err{display:block;background:#fdecec;color:#b3261e}
 .models-note{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
 
 /* Power calc */
@@ -337,7 +322,6 @@ p{margin:0 0 1em}
 .form-msg.err{display:block;background:#fdecec;color:#b42318}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
-
 /* Footer */
 .site-footer{background:var(--navy-2);color:#bcd6e8;padding:28px 0 24px;font-size:14px}
 
@@ -415,9 +399,6 @@ p{margin:0 0 1em}
   .case p{font-size:14px}
   .models::-webkit-scrollbar{display:none}
   .models .model{width:min(84%,420px);flex:0 0 auto;min-width:0;box-sizing:border-box;scroll-snap-align:start;padding:16px}
-  /* на мобиле карточки моделей — в одну колонку на всю ширину, без свайпа */
-  .models{display:grid;grid-template-columns:1fr;overflow-x:visible;margin-left:0;margin-right:0;padding:0 0 6px;scroll-snap-type:none;gap:14px}
-  .models .model{width:auto;max-width:none;flex:none}
   .swipe-hint{display:block;font-size:13px;color:var(--muted);margin:0 0 10px}
   /* калькулятор */
   .calc-form,.calc-result{padding:16px}
@@ -434,7 +415,6 @@ p{margin:0 0 1em}
   .faq .faq-body{padding:0 14px 13px;font-size:14px}
   .case-kam{gap:14px;padding:16px}
   .final ul li{font-size:14px}
-  body{padding-bottom:70px}
   /* сворачиваемые блоки */
   .m-collapse>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;
     list-style:none;cursor:pointer;font-weight:700;font-size:15px;color:var(--blue);
@@ -476,7 +456,6 @@ p{margin:0 0 1em}
   .faq-more-btn{display:flex;width:100%;margin-top:10px;background:#fff;color:var(--blue);border-color:var(--line);font-size:15px;min-height:44px}
 }
 @media(min-width:641px){.swipe-hint{display:none}}
-@media(max-width:640px){.model-filter{gap:6px;margin:0 0 12px}.model-filter__btn{min-height:32px;font-size:12px;padding:0 11px}}
 @media(min-width:641px){.faq-more-btn{display:none}}
 
 /* ===== Калькулятор в стиле главной (calc-section) ===== */
@@ -524,17 +503,17 @@ p{margin:0 0 1em}
   .calc-inline-form{flex-direction:column}
   .calc-inline-form .btn{width:100%}
 }
-.model-filter{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:0 0 14px}
-.model-filter__btn{font:inherit;font-size:12.5px;font-weight:600;line-height:1.1;min-height:34px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;text-align:center;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.model-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.model-filter__btn{font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .model-filter__btn:hover{border-color:var(--blue);color:var(--blue)}
 .model-filter__btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 .model-filter__btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.model-filter__btn--promo{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(232,86,42,.22);order:-1}
-.model-filter__btn--promo:hover{background:var(--accent-2);border-color:var(--accent-2);color:#fff}
-.model-filter__btn--promo[aria-pressed="true"]{background:var(--accent-2);border-color:var(--accent-2);color:#fff;box-shadow:inset 0 2px 6px rgba(0,0,0,.22)}
-.model-filter__btn--promo:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.model-filter__label{flex:0 0 auto;align-self:center;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 2px 0 4px}
-.model-filter__sep{display:none}
+.model-filter__sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+.model-filter__btn--brand{font-size:12.5px;padding:7px 12px;font-weight:600}
+.model-filter__btn--promo{align-self:center;font-size:14.5px;padding:11px 26px;border:0;background:linear-gradient(135deg,#e8323a,#b8121c);color:#fff;font-weight:800;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 16px rgba(192,36,44,.35);order:-1;margin-right:6px}
+.model-filter__btn--promo:hover{background:linear-gradient(135deg,#f2444c,#c81a24);color:#fff;box-shadow:0 8px 22px rgba(192,36,44,.45);transform:translateY(-1px)}
+.model-filter__btn--promo[aria-pressed="true"]{background:linear-gradient(135deg,#b40f18,#7d0a10);color:#fff;border:0;box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 4px 12px rgba(125,10,16,.4)}
+.model-filter__btn--promo:focus-visible{outline:2px solid #c0242c;outline-offset:3px}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -548,7 +527,6 @@ p{margin:0 0 1em}
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/109687297" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-<meta name="ch-source-label" content="[Тепловой насос]">
 </head>
 <body>
 
@@ -561,6 +539,8 @@ p{margin:0 0 1em}
       <a href="#how">Принцип работы</a>
       <a href="#models">Модели</a>
       <a href="#assortment">Ассортимент</a>
+      <a href="#delivery" data-nav-region>Доставка</a>
+      <a href="#office">Офис</a>
     </nav>
     <div class="header-actions">
       <label class="region-pick" for="regionSelect">
@@ -576,7 +556,7 @@ p{margin:0 0 1em}
       </label>
       <a class="header-phone" href="tel:+79143350675" data-goal="hp_phone_click" data-place="header">+7 (914) 335-06-75</a>
       <a class="header-phone-mobile" href="tel:+79143350675" data-goal="hp_phone_click" data-place="header_mobile" aria-label="Позвонить +7 914 335-06-75">📞 <span>Позвонить</span></a>
-      <a class="btn btn-primary header-cta" href="#lead" data-goal="hp_cta_header">Рассчитать</a>
+      <a class="btn btn-primary header-cta" href="#power" data-goal="hp_cta_header">Рассчитать</a>
     </div>
   </div>
 </header>
@@ -606,13 +586,13 @@ p{margin:0 0 1em}
         <div class="hero-fact" role="listitem"><b>3–4 кВт</b><span>тепла на 1 кВт света</span></div>
         <div class="hero-fact" role="listitem"><b data-i18n="fact3">5 лет</b><span data-i18n="fact3Lbl">гарантия, срок службы 10+</span></div>
       </div>
-
     </div>
 
     <!-- Быстрая заявка в hero -->
     <div class="hero-card">
       <h3>Подберём под ваш объект</h3>
       <p class="card-sub">Оставьте телефон. Спросим площадь и утепление, пришлём 2–3 варианта с ценой и доставкой.</p>
+      <p class="price-note">Почему цена по заявке: она зависит от длины трассы, этажа и электрики. Считаем индивидуально и бесплатно — расчёт на руках за 1 рабочий день.</p>
       <form class="lead-form" id="heroForm" novalidate>
         <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="source" value="hero">
@@ -639,6 +619,75 @@ p{margin:0 0 1em}
   </div>
 </div>
 
+<!-- ============ CALCULATOR (3 шага, как на главной) ============ -->
+<section class="calc-section" id="power">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Подбор</span>
+      <h2>Расчёт решения для вас</h2>
+      <p>Ответьте на 3 вопроса — покажем нужную мощность и класс моделей для вашего объекта</p>
+    </div>
+
+    <div class="calc-widget" id="calcWidget">
+      <!-- Шаг 1 -->
+      <div class="calc-step" id="cStep1">
+        <div class="calc-step-num">Шаг 1 из 3</div>
+        <h3 class="calc-step-title">Что нужно греть</h3>
+        <div class="calc-options">
+          <button type="button" class="calc-option" data-ctype="1.0" data-cslug="dom"><span class="calc-option-title">Дом, дача, зимний сад</span><span class="calc-option-desc">Утеплённые стены, обычное остекление</span></button>
+          <button type="button" class="calc-option" data-ctype="1.25" data-cslug="teplica"><span class="calc-option-title">Теплица</span><span class="calc-option-desc">Много стекла или поликарбоната, потери выше</span></button>
+          <button type="button" class="calc-option" data-ctype="1.5" data-cslug="garage"><span class="calc-option-title">Гараж, мастерская</span><span class="calc-option-desc">Неутеплённые стены, открываются ворота</span></button>
+          <button type="button" class="calc-option" data-ctype="1.15" data-cslug="pristroyka"><span class="calc-option-title">Пристройка, летняя кухня</span><span class="calc-option-desc">Лёгкие стены, среднее утепление</span></button>
+        </div>
+      </div>
+
+      <!-- Шаг 2 -->
+      <div class="calc-step hidden" id="cStep2">
+        <div class="calc-step-num">Шаг 2 из 3</div>
+        <h3 class="calc-step-title">Какая площадь помещения</h3>
+        <div class="calc-area-wrap">
+          <input type="range" id="cArea" class="calc-slider" min="10" max="200" step="5" value="40">
+          <div class="calc-area-display"><span id="cAreaVal">40</span> <small>м²</small></div>
+        </div>
+        <div class="calc-area-marks"><span>10</span><span>50</span><span>100</span><span>150</span><span>200</span></div>
+        <button type="button" class="btn btn-primary" id="cAreaNext">Далее</button>
+        <br><button type="button" class="calc-reset-link" id="cBack1">← назад</button>
+      </div>
+
+      <!-- Шаг 3 -->
+      <div class="calc-step hidden" id="cStep3">
+        <div class="calc-step-num">Шаг 3 из 3</div>
+        <h3 class="calc-step-title">Какая самая холодная пятидневка зимой</h3>
+        <div class="calc-options">
+          <button type="button" class="calc-option" data-ctemp="1.0" data-tslug="m20"><span class="calc-option-title">до −20 °C</span><span class="calc-option-desc">мягкая зима, морозы редко</span></button>
+          <button type="button" class="calc-option" data-ctemp="1.15" data-tslug="m25"><span class="calc-option-title">−20…−25 °C</span><span class="calc-option-desc">обычная зима</span></button>
+          <button type="button" class="calc-option" data-ctemp="1.3" data-tslug="m30"><span class="calc-option-title">−25…−30 °C</span><span class="calc-option-desc">суровая зима</span></button>
+          <button type="button" class="calc-option" data-ctemp="1.45" data-tslug="m30plus"><span class="calc-option-title">ниже −30 °C</span><span class="calc-option-desc">экстремальные морозы</span></button>
+        </div>
+        <br><button type="button" class="calc-reset-link" id="cBack2">← назад</button>
+      </div>
+
+      <!-- Результат -->
+      <div class="calc-step hidden" id="cResult">
+        <div class="calc-step-num">Ваш подбор</div>
+        <div class="calc-result-info">
+          <div class="calc-result-kw"><span id="cOut">—</span> <span class="unit">кВт</span></div>
+          <div class="calc-result-info-badges" id="cBadges"></div>
+          <div style="font-size:.9rem;color:var(--navy);margin-top:6px">С запасом 10–15 %: <b id="cOutPlus">—</b> · класс: <b id="cModel">—</b><br><span id="cObj"></span></div>
+          <p class="calc-result-text" style="font-size:13px;color:var(--muted);margin:10px 0 0">* Прикидка по средним потерям: 100 Вт на м² с поправками. Точный расчёт по вашему объекту — бесплатно.</p>
+          <form class="calc-inline-form" id="cInlineForm">
+            <input type="tel" id="cPhone" name="phone" placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel" required>
+            <button type="submit" class="btn btn-primary">Получить расчёт за 1 день</button>
+          </form>
+          <div class="calc-msg" id="cMsg" role="status" aria-live="polite"></div>
+          <p class="price-note">Цена зависит от длины трассы, этажа и электрики. Считаем индивидуально и бесплатно — за 1 рабочий день.</p>
+        </div>
+        <button type="button" class="calc-reset-link" id="cReset">↻ Пройти заново</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ HOW IT WORKS ============ -->
 <section class="section" id="how" style="padding-top:0">
   <div class="container">
@@ -664,12 +713,30 @@ p{margin:0 0 1em}
       <h2 data-i18n="delH2">Как мы работаем</h2>
       <p data-i18n="delP"><b>Самовывоз со склада во Владивостоке или доставка по краю.</b> Владивосток, Артём, Уссурийск, Находка и ближайшие посёлки — 1–3 дня. Дальние районы — любой транспортной компанией, документы оформляем сами.</p>
     </div>
+    <div class="region-card">
+      <div class="region-card__head">
+        <span class="region-card__flag" data-i18n="rFlag" aria-hidden="true">🌊</span>
+        <div>
+          <strong data-i18n="rName">Приморский край</strong>
+          <span data-i18n="rCity">Владивосток, Артём, Уссурийск, Находка и районы</span>
+        </div>
+      </div>
+      <dl class="region-card__facts">
+        <div><dt>Доставка</dt><dd data-i18n="rCarrier">самовывоз или любая ТК</dd></div>
+        <div><dt>Срок</dt><dd data-i18n="rDays">1–3 дня по краю</dd></div>
+        <div><dt>Монтаж</dt><dd data-i18n="rModels">своя бригада, зимний комплект</dd></div>
+      </dl>
+      <p class="region-card__note" data-i18n="rNote">Мы во Владивостоке: оборудование можно забрать со склада или привезём по краю. Мощность подбираем по площади, утеплению и назначению помещения, монтаж делаем своей бригадой.</p>
+    </div>
     <div class="steps">
       <div class="step"><h3>1. Вы ставите задачу</h3><p>Площадь помещения, особенности объекта, нужные функции и бюджет. Если не уверены, что именно нужно — подскажем.</p></div>
       <div class="step"><h3>2. Мы подбираем решение</h3><p>Кондиционеры, тепловые насосы, вентиляция — с учётом работы техники при низких температурах и повышенных нагрузках.</p></div>
       <div class="step"><h3>3. Оформление и оплата</h3><p>Готовим документы. Для частных лиц — перевод на карту, для юридических — оплата по счёту.</p></div>
-      <div class="step"><h3>4. Доставка</h3><p>Самовывоз со склада во Владивостоке или доставка по Приморскому краю за 1–3 дня. Документы, сроки и упаковку в обрешётку берём на себя, перевозчика оплачиваете при получении по известной заранее стоимости.</p></div>
-      <div class="step"><h3>5. Монтаж</h3><p>Монтируем своей бригадой во Владивостоке и по краю. На сложных объектах согласуем выезд с проектом.</p></div>
+      <div class="step"><h3>4. Доставка</h3><p>Самовывоз со склада во Владивостоке или доставка по Приморскому краю за 1–3 дня.</p></div>
+      <div class="step"><h3>5. Оформление груза</h3><p>Документы и сроки отправки берём на себя — вам разбираться не нужно.</p></div>
+      <div class="step"><h3>6. Упаковка</h3><p>Рекомендуем обрешётку: дополнительная защита от повреждений при перевозке на дальние расстояния.</p></div>
+      <div class="step"><h3>7. Получение</h3><p data-i18n="rReceive">Перевозчика оплачиваете при получении. Стоимость известна заранее.</p></div>
+      <div class="step"><h3>Монтаж</h3><p>Подскажем монтажника в вашем городе.</p></div>
     </div>
   </div>
 </section>
@@ -689,8 +756,8 @@ p{margin:0 0 1em}
       <div style="font-size:14px;color:#9fb6cc;font-weight:650;margin-bottom:14px">Владелец Climate Hall, практикующий специалист с 2010 года</div>
       <p style="font-size:16px;line-height:1.6;max-width:640px;margin:0 auto 18px;color:#dbe7f2">Лично подбираю оборудование и контролирую каждый монтаж. Веду Telegram-канал — делюсь разборами техники, сравнением брендов и советами по эксплуатации. Без рекламы, только экспертиза.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-        <a class="btn" href="https://t.me/climate_hall" target="_blank" rel="noopener noreferrer" data-goal="hp_telegram_click" data-place="brand" style="min-width:230px;min-height:52px;padding:12px 22px;font-size:15px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.45)">Канал о технике в Telegram</a>
-        <a class="btn" href="https://max.ru/id253811452201_biz" target="_blank" rel="noopener noreferrer" data-goal="hp_max_click" data-place="owner" style="min-width:230px;min-height:52px;padding:12px 22px;font-size:15px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.45)">Канал о технике в МАКС</a>
+        <a class="btn btn-primary" href="https://t.me/climate_hall" target="_blank" rel="noopener noreferrer" data-goal="hp_telegram_click" data-place="brand">Telegram-канал о климатической технике</a>
+        <a class="btn" href="https://max.ru/id253811452201_biz" target="_blank" rel="noopener noreferrer" data-goal="hp_max_click" data-place="owner" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)">Написать в МАКС</a>
       </div>
       <dl class="expert-stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 0;padding:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px">
         <div><dt style="font-size:20px;font-weight:800;color:#fff">С 2010</dt><dd style="margin:2px 0 0;font-size:13px;color:#9fb6cc">Работаем в Приморье</dd></div>
@@ -729,7 +796,8 @@ p{margin:0 0 1em}
       <p>От базовых серий до инверторных тепловых насосов с обогревом до −30 °C. Фото фронтальные, характеристики по данным производителя. Подбор мощности — по площади, стороне света и остеклению. Цену считаем под ваш объект вместе с монтажом.</p>
     </div>
 
-    <div class="model-filter" data-models-filter data-inline-form role="group" aria-label="Сортировка моделей"></div>
+    <p class="swipe-hint">Смахните — ещё модели →</p>
+    <div class="model-filter" data-models-filter role="group" aria-label="Сортировка моделей"></div>
     <div class="models" data-models-src></div>
     <p class="models-note">Характеристики — по данным производителей. Фактическая производительность на обогрев зависит от температуры на улице.</p>
   </div>
@@ -842,7 +910,7 @@ p{margin:0 0 1em}
               <div class="model-tag-row"><span class="model-tag model-tag--onoff">On/Off −7 °C</span><span class="model-tag">R410A</span></div>
               <h3>Kentatsu Naomi 105 (Наоми)</h3>
               <p class="model-sub">105 · до 100 м² · 10 кВт</p>
-              <div class="model-photo model-photo--img"><img src="img/kentatsu-naomi.jpg" alt="Kentatsu Naomi KSGN105HFAN1 — on/off сплит-система 10 кВт, обогрев до −7 °C" loading="lazy" decoding="async" width="600" height="450"></div>
+              <div class="model-photo model-photo--img"><img src="img/kentatsu-naomi-105.png" alt="Kentatsu Naomi KSGN105HFAN1 — on/off сплит-система 10 кВт, обогрев до −7 °C" loading="lazy" decoding="async" width="1240" height="330"></div>
               <ul class="spec">
                 <li><span>Мощность</span><span>10 / 10,8 кВт</span></li><li><span>Обогрев</span><span>до −7 °C</span></li><li><span>Охлаждение</span><span>до +43 °C</span></li><li><span>Класс</span><span>B / B</span></li><li><span>Шум</span><span>от 42 дБ</span></li><li><span>Гарантия</span><span>3 года</span></li>
               </ul>
@@ -884,7 +952,7 @@ p{margin:0 0 1em}
       </details>
       <details>
         <summary>Кто у меня смонтирует?</summary>
-        <div class="faq-body"><p>Монтируем своей бригадой во Владивостоке и по краю. На сложных объектах согласуем выезд с проектом.</p></div>
+        <div class="faq-body"><p>Подскажем монтажника в вашем городе. На сложных объектах согласуем выездную бригаду.</p></div>
       </details>
       </div>
       <button type="button" class="btn btn-ghost faq-more-btn" id="faqMore">Показать все вопросы</button>
@@ -901,8 +969,9 @@ p{margin:0 0 1em}
       <ul>
         <li>2–3 варианта под площадь и утепление</li>
         <li>Доставка до вашего посёлка — считаем заранее</li>
-        <li>Монтаж своей бригадой — по краю</li>
+        <li>Подскажем монтажника в регионе</li>
         <li>Ответим в тот же рабочий день</li>
+        <li>Почему цена по заявке: трасса, этаж и электрика — считаем под объект, а не «средний прайс»</li>
       </ul>
       <p style="margin-bottom:0"><a href="tel:+79143350675" style="color:#fff;font-weight:750;font-size:20px" data-goal="hp_phone_click" data-place="final_cta">+7 (914) 335-06-75</a><br>
       <span style="font-size:13px;color:#a9c6db">Пн–Сб 10:00–19:00, Вс 11:00–18:00 (Владивосток)</span></p>
@@ -924,12 +993,25 @@ p{margin:0 0 1em}
           <label for="leadCity">Город / населённый пункт <span class="hint">необязательно</span></label>
           <input type="text" id="leadCity" name="city" autocomplete="address-level2" placeholder="Например: Владивосток">
         </div>
+        <div class="field">
+          <label for="leadObject">Объект <span class="hint">необязательно</span></label>
+          <select id="leadObject" name="object">
+            <option value="">Выберите тип</option>
+            <option>Зимний сад</option>
+            <option>Теплица</option>
+            <option>Гараж</option>
+            <option>Дача</option>
+            <option>Небольшой дом</option>
+            <option>Другое</option>
+          </select>
+        </div>
         <label class="form-consent">
           <input type="checkbox" required>
           <span>Согласен на обработку персональных данных.</span>
         </label>
         <button type="submit" class="btn btn-primary btn-block">Отправить</button>
         <div class="form-msg" role="status" aria-live="polite"></div>
+        <p style="font-size:12px;color:var(--muted);margin:12px 0 0">Если удобнее — <a href="https://max.ru/id253811452201_biz" target="_blank" rel="noopener" data-goal="hp_max">написать в МАКС</a> или <a href="https://t.me/climate_hall" target="_blank" rel="noopener" data-goal="hp_telegram">Telegram</a>.</p>
       </form>
     </div>
   </div>
@@ -1025,8 +1107,6 @@ p{margin:0 0 1em}
   document.querySelectorAll('input[type=tel]').forEach(maskPhone);
 
   function validPhone(v){ return v.replace(/\D/g,'').length===11; }
-  window.CH_VALID_PHONE=validPhone;
-  window.CH_GOAL=goal;
 
   /* ---------- Действие по цели Метрики ---------- */
   function goal(name, params){
@@ -1085,7 +1165,13 @@ p{margin:0 0 1em}
   document.querySelectorAll('[data-model]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var f=document.getElementById('leadModel');
+      var obj=document.getElementById('leadObject');
       if(f) f.value=btn.getAttribute('data-model')||'';
+      if(obj && !obj.value){
+        var m=(btn.getAttribute('data-model')||'').toLowerCase();
+        // подсказка типа объекта (не обязательная)
+        if(m.indexOf('объект')>-1) obj.value='';
+      }
     });
   });
 
@@ -1196,6 +1282,7 @@ p{margin:0 0 1em}
     if(form.id==='leadForm'){
       if(data.name) parts.push('Имя: '+data.name);
       if(data.city) parts.push('Город: '+data.city);
+      if(data.object) parts.push('Объект: '+data.object);
       var m=document.getElementById('leadModel');
       if(m && m.value) parts.push('Интересующая модель: '+m.value);
       if(typeof CALC!=='undefined' && CALC.type && CALC.area){
@@ -1246,7 +1333,7 @@ p{margin:0 0 1em}
       payload.append('source', 'teplovye-nasosy-2');
 
       var xhr=new XMLHttpRequest();
-      xhr.open('POST', (window.CH_SEND_URL||'/sendmail.php'), true);
+      xhr.open('POST', SEND_URL, true);
       xhr.timeout=15000;
       xhr.onload=function(){
         var ok=false;
@@ -1277,8 +1364,6 @@ p{margin:0 0 1em}
   }
   bind(document.getElementById('heroForm'));
   bind(document.getElementById('leadForm'));
-
-
 
   /* ---------- Плавный скролл с учётом sticky-хедера ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
@@ -1355,8 +1440,8 @@ setTxt('rCarrier',r.carrier); setTxt('rDays',r.days);
     var sel=document.getElementById('regionSelect'); if(sel && sel.value!==code) sel.value=code;
     document.documentElement.setAttribute('data-region',code);
     try{ localStorage.setItem('hp_region',code); }catch(e){}
-    if(typeof h1Set==='function') h1Set(code);
     var city=document.getElementById('leadCity'); if(city && !city.value) city.placeholder='Например: '+r.city.split(',')[0];
+    if(typeof h1Set==='function') h1Set(code);
     goal('hp_region_'+code);
   }
 
@@ -1519,89 +1604,8 @@ setTxt('rCarrier',r.carrier); setTxt('rDays',r.days);
     if(window.__CH_FILTER_GOAL__){try{window.__CH_FILTER_GOAL__('filter_models');}catch(err){}}
   });
 })();
-
 </script>
 <script src="../models.js"></script>
 <script src="../models-render.js"></script>
-<script>
-/* Форма прямо в карточке модели: один делегированный обработчик на документ.
-   Карточки рендерит models-render.js, поэтому ловим submit на уровне document. */
-document.addEventListener('submit', function(e){
-  var form = e.target && e.target.closest ? e.target.closest('form.model-form') : null;
-  if(!form) return;
-  e.preventDefault();
-  if(form.dataset.sending === '1') return;
-  var model = form.getAttribute('data-model') || '';
-  var tel = form.querySelector('input[type=tel]');
-  var msg = form.querySelector('.model-form__msg');
-  var btn = form.querySelector('button[type=submit]');
-  var ok = tel && (window.CH_VALID_PHONE ? window.CH_VALID_PHONE(tel.value || '') : true);
-  if(!ok){
-    if(msg){ msg.className='model-form__msg err'; msg.textContent='Проверьте номер — нужно 11 цифр.'; }
-    if(tel){ tel.classList.add('is-err'); tel.focus(); }
-    return;
-  }
-  if(tel.classList.contains('is-err')) tel.classList.remove('is-err');
-  form.dataset.sending = '1';
-  var orig = btn ? btn.textContent : '';
-  if(btn){ btn.disabled = true; btn.textContent = '…'; }
-
-  var utmField = document.getElementById('leadUtm');
-  var srcTag = document.querySelector('meta[name="ch-source-label"]');
-  var label = (srcTag && srcTag.content) || '[Заявка]';
-  var um = document.getElementById('leadUtm');
-  var payload = new URLSearchParams();
-  payload.set('phone', tel.value);
-  payload.set('message', label + ' Интересует цена · Модель: ' + model +
-    ' · Источник: карточка модели · Страница: ' + location.href);
-  payload.set('page', location.href);
-  payload.set('source', 'model_card');
-  payload.set('model', model);
-  if(utmField && utmField.value) payload.set('utm', utmField.value);
-  payload.set('ts', String(Math.floor(Date.now()/1000))); // сервер ждёт секунды, не мс
-  payload.set('website', '');
-
-  var xhr = new XMLHttpRequest();
-  xhr.open('POST', '/sendmail.php', true);
-  xhr.timeout = 15000;
-  xhr.onload = function(){
-    var good = false;
-    try{ good = JSON.parse(xhr.responseText).success === true; }catch(err){ good = false; }
-    finish(good);
-  };
-  xhr.onerror = function(){ finish(false); };
-  xhr.ontimeout = function(){ finish(false); };
-  xhr.send(payload);
-
-  function finish(good){
-    if(form.dataset.sending !== '1') return;
-    delete form.dataset.sending;
-    if(btn){ btn.disabled = false; btn.textContent = orig; }
-    if(good){
-      if(window.ym && window.__HP_METRIKA_ID__){
-        try{ window.ym(window.__HP_METRIKA_ID__, 'reachGoal', 'hp_model_card_submit', {model:model}); }catch(err){}
-      }
-      var box = form.parentNode;
-      if(box){
-        box.innerHTML = '<p class="model-form__msg ok" role="status" aria-live="polite" style="display:block">Спасибо! Позвоним с ценой — обычно в течение рабочего дня.</p>';
-      }
-    } else {
-      if(msg){ msg.className='model-form__msg err'; msg.textContent='Не отправилось. Позвоните: +7 (914) 335-06-75'; }
-      if(window.ym && window.__HP_METRIKA_ID__){
-        try{ window.ym(window.__HP_METRIKA_ID__, 'reachGoal', 'hp_model_card_error', {model:model}); }catch(err){}
-      }
-    }
-  }
-});
-document.addEventListener('input', function(e){
-  var t = e.target;
-  if(!t || !t.type || t.type !== 'tel') return;
-  var form = t.closest && t.closest('form.model-form');
-  if(!form) return;
-  t.classList.remove('is-err');
-  var m = form.querySelector('.model-form__msg');
-  if(m && m.classList.contains('err')) m.className = 'model-form__msg';
-});
-</script>
 </body>
 </html>
