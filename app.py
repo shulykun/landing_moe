@@ -146,7 +146,10 @@ def _tg_notify(lead):
     url = "https://api.telegram.org/bot%s/sendMessage" % TG_TOKEN
     proxies = None
     if TG_PROXY:
-        proxies = {"http": TG_PROXY, "https": TG_PROXY}
+        # SOCKS5: имя резолвит прокси (socks5h), иначе requests просит локальный
+        # DNS и на этом сервере получает таймаут до api.telegram.org.
+        proxy_url = TG_PROXY.replace("socks5://", "socks5h://", 1)
+        proxies = {"http": proxy_url, "https": proxy_url}
     for chat_id in TG_CHAT_IDS:
         try:
             r = requests.post(url, data={
