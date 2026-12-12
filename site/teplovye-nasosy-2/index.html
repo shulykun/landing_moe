@@ -1630,7 +1630,7 @@ setTxt('rCarrier',r.carrier); setTxt('rDays',r.days);
       var key=(sort==='inverter')?'std':sort;
       ok=apply(function(el){return kindOf(el)===key;});
     } else if(promo){
-      ok=apply(function(el){return el.hasAttribute('data-promo');});
+      ok=apply(function(el){return el.getAttribute('data-promo')==='1';});
     } else if(brand){
       ok=apply(function(el){return brandOf(el)===brand;});
     }
