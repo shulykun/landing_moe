@@ -232,7 +232,7 @@ p{margin:0 0 1em}
 .calcw-res dt{color:#bcd6e8}
 .calcw-res dd{margin:0;font-weight:700;text-align:right}
 .calcw-badges{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.calcw-badge{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.calcw-badge{display:inline-block;background:#e8f1f8;color:var(--navy);border:1px solid #cfe0ee;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;white-space:nowrap;line-height:1.35}
 .calcw-inline{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .calcw-inline input{flex:1;min-width:180px;min-height:46px;border:0;border-radius:var(--radius-sm);padding:10px 14px;font:inherit}
 .calcw-inline button{min-height:46px}
@@ -489,6 +489,11 @@ body{padding-bottom:76px}
 .calc-area-display{font-size:1.3rem;font-weight:700;color:var(--blue);min-width:80px;text-align:right}
 .calc-area-marks{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:1.25rem;padding:0 2px}
 .calc-result-info{background:#f4f8fb;border-radius:12px;padding:16px 20px;margin-bottom:1rem}
+.calc-result-models{display:flex;flex-direction:column;gap:6px;margin:14px 0 4px;font-size:.95rem;color:var(--navy);line-height:1.35}
+.calc-result-models>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px dashed #dbe7f0;padding-bottom:6px}
+.calc-result-models>div:last-child{border-bottom:none;padding-bottom:0}
+.calc-result-label{color:var(--muted);font-size:.85rem;flex:0 0 auto}
+.calc-result-info-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .calc-result-badge{display:inline-flex;align-items:center;gap:6px;background:#fff;padding:6px 12px;border-radius:8px;font-size:.85rem;font-weight:600;border:1px solid var(--line);margin:0 8px 8px 0}
 .calc-result-kw{font-size:clamp(28px,6vw,42px);font-weight:800;line-height:1.05;color:var(--navy);margin-bottom:4px}
 .calc-result-kw .unit{font-size:16px;font-weight:600;color:var(--muted)}
@@ -682,9 +687,12 @@ body{padding-bottom:76px}
         <div class="calc-step-num">Ваш подбор</div>
         <div class="calc-result-info">
           <div class="calc-result-kw"><span id="cOut">—</span> <span class="unit">кВт</span></div>
+          <div class="calc-result-models">
+            <div><span class="calc-result-label">Класс мощности</span><span id="cModel">—</span></div>
+            <div><span class="calc-result-label">С запасом 10–15 %</span><span id="cOutPlus">— кВт</span></div>
+            <div><span class="calc-result-label">Объект</span><span id="cObj"></span></div>
+          </div>
           <div class="calc-result-info-badges" id="cBadges"></div>
-          <div style="font-size:.9rem;color:var(--navy);margin-top:6px">С запасом 10–15 %: <b id="cOutPlus">—</b> · класс: <b id="cModel">—</b><br><span id="cObj"></span></div>
-          <p class="calc-result-text" style="font-size:13px;color:var(--muted);margin:10px 0 0">* Прикидка по средним потерям: 100 Вт на м² с поправками. Точный расчёт по вашему объекту — бесплатно.</p>
           <form class="calc-inline-form" id="cInlineForm">
             <input type="tel" id="cPhone" name="phone" placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel" required>
             <button type="submit" class="btn btn-primary">Получить расчёт</button>
