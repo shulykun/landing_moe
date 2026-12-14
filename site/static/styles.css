@@ -3059,8 +3059,13 @@ html {
     }
     .project-card {
         flex: 0 0 240px;
+        max-width: calc(100vw - 96px);
+        min-width: 0;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
         padding: 20px 16px;
     }
+    .project-card h3, .project-card p { overflow-wrap: anywhere; }
     .projects-arrow {
         display: none;
     }
@@ -3280,3 +3285,38 @@ html {
         font-size: 1.6rem;
     }
 }
+
+/* === Product model cards (shared: kentatsu + heat-pump pages) === */
+.models{display:flex;flex-wrap:wrap;gap:18px}
+.models > .model{flex:1 1 100%;min-width:0}
+@media(min-width:900px){.models > .model{flex:1 1 calc(33.333% - 12px);max-width:calc(33.333% - 12px)}}
+.models > .model{order:0}
+.model{position:relative;background:#fff;border:1px solid #e2ebf2;border-radius:16px;padding:22px;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(16,58,92,.06)}
+.model-tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.model-tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#e8f2fa;color:#15607f;margin:0}
+.model-tag--c15{background:#eaf3ea;color:#2f6b3a}
+.model-tag--c20{background:#e6f4ff;color:#0b5896}
+.model-tag--c30{background:#e8f0fb;color:#1d4a7a}
+.model-tag--heats{background:#e9f7ef;color:#148a4a}
+.model-tag--onoff{background:#f3f1ea;color:#6b5d2f}
+.model h3{font-size:18px;margin-bottom:4px}
+.model-sub{color:#5b7488;font-size:13px;margin-bottom:14px}
+.model-photo{aspect-ratio:16/9;border-radius:12px;background:repeating-linear-gradient(45deg,#eef5fa,#eef5fa 12px,#e3eef6 12px,#e3eef6 24px);display:grid;place-items:center;color:#7d97a8;font-size:12px;text-align:center;padding:12px;margin-bottom:16px;overflow:hidden}
+.model-photo--img{background:#fff;padding:0}
+.model-photo--img img{width:100%;height:100%;object-fit:contain;display:block}
+.spec{list-style:none;padding:0;margin:0 0 16px;font-size:14px}
+.spec li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #e2ebf2}
+.model-actions{display:grid;gap:8px;margin-top:auto}
+.model-link{display:inline-block;font-size:13px;color:#5b7488;text-decoration:underline;text-underline-offset:2px;padding:2px 0;width:fit-content;margin:0 auto}
+.models .btn-block{display:block;text-align:center}
+@media(max-width:640px){
+  .models{display:flex;grid-template-columns:initial;width:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-left:-18px;margin-right:-18px;padding:0 18px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .models::-webkit-scrollbar{display:none}
+  .models > .model{flex:0 0 auto;width:min(84%,420px);max-width:min(84%,420px);min-width:0;box-sizing:border-box;scroll-snap-align:start;padding:16px;order:0}
+}
+
+/* Models section spacing (kentatsu + heat pages) */
+.models-section{padding:64px 0}
+.models-section > .container > .section-title{margin-bottom:12px}
+.models-section > .container > .section-lead{margin:0 0 28px}
+@media(max-width:640px){.models-section{padding:40px 0}.models-section > .container > .section-lead{margin-bottom:18px}}

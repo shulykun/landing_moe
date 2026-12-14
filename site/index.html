@@ -34,8 +34,13 @@
             k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
         })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=109687297', 'ym');
 
-        ym(109687297, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-    </script>
+        window.__HP_METRIKA_ID__=window.__HP_METRIKA_ID__||109687297; ym(109687297, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    
+        // Единые цели: только имена, заведённые в счётчике 109687297
+        function hpGoal(name){
+            try { if (typeof ym === 'function') ym(109687297, 'reachGoal', name); } catch (e) {}
+        }
+</script>
     <noscript><div><img src="https://mc.yandex.ru/watch/109687297" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <!-- /Yandex.Metrika counter -->
 </head>
@@ -48,8 +53,8 @@
                 <a href="#install">Монтаж</a>
                 <a href="#maintenance">Чистка</a>
                 <a href="#why-us" class="site-nav-blog">Блог</a>
-                <a href="tel:+79143350675" class="site-nav-phone">📞 +7 (914) 335-06-75</a>
-                <a href="#hero-form" class="site-nav-cta">Расчёт</a>
+                <a href="tel:+79143350675" data-goal="hp_phone_click" class="site-nav-phone">📞 +7 (914) 335-06-75</a>
+                <a href="#hero-form" class="site-nav-cta" data-goal="hp_cta_calc">Расчёт</a>
             </nav>
         </div>
     </header>
@@ -64,7 +69,7 @@
                     <p class="hero-subtitle">Подберём модель под вашу площадь и бюджет, поставим оборудование с гарантией производителя. Устанавливаем и обслуживаем. С 2010 года во Владивостоке и крае.</p>
                     <p class="hero-trust"><span>💬 Бесплатная консультация: ответим в течение часа</span></p>
                     <p class="hero-menu"><span>Продажа</span><span>Монтаж</span><span>Чистка и ТО</span></p>
-                    <a href="#cta-form" class="btn btn-primary hero-cta">Получить расчёт</a>
+                    <a href="#cta-form" class="btn btn-primary hero-cta" data-goal="hp_cta_calc">Получить расчёт</a>
                 </div>
                 <!-- Form moved after Install section -->
             </div>
@@ -75,7 +80,7 @@
     <section class="calc-section" id="calculator">
         <div class="container">
             <h2 class="section-title">Какой кондиционер выбрать?</h2>
-            <p class="section-lead">Ответьте на 3 вопроса — подберём подходящие аврианты</p>
+            <p class="section-lead">Ответьте на 3 вопроса — подберём подходящие варианты</p>
 
             <div class="calc-widget" id="calcWidget">
                 <!-- Step 1: Inverter -->
@@ -114,7 +119,7 @@
                     <h3 class="calc-step-title">Что важнее по бюджету?</h3>
                     <div class="calc-options">
                         <button type="button" class="calc-option" data-budget="ultra">
-                            <span class="calc-option-title">Ультра-бюджет</span>
+                            <span class="calc-option-title">Базовый</span>
                             <span class="calc-option-desc">Самый доступный вариант</span>
                         </button>
                         <button type="button" class="calc-option" data-budget="budget">
@@ -136,7 +141,7 @@
                 <div class="calc-step hidden" id="calcResult">
                     <div class="calc-step-num">Ваш подбор</div>
                     <div class="calc-result-info" id="calcResultInfo"></div>
-                    <p class="calc-result-text">Оставьте номер — пришлём расчёт с подходящими моделями и ценами.</p>
+                    <p class="calc-result-text">Оставьте номер — подберём модели под вашу площадь, стоимость монтажа назовём на замере.</p>
                     <form class="calc-inline-form" id="calcInlineForm">
                         <input type="tel" id="calcPhone" name="phone" placeholder="+7 (___) ___-__-__" required>
                         <button type="submit" class="btn btn-primary">Отправить</button>
@@ -183,7 +188,7 @@
                         <li>Установка бытовых и коммерческих систем любой сложности</li>
                         <li>Запуск, тестирование и инструкция по эксплуатации</li>
                     </ul>
-                    <button type="button" class="btn btn-primary" data-modal>Рассчитать стоимость монтажа</button>
+                    <button type="button" class="btn btn-primary" data-modal data-goal="hp_cta_calc">Рассчитать стоимость монтажа</button>
                 </div>
             </div>
         </div>
@@ -267,10 +272,10 @@
                 <h3>Дмитрий Пичугин — ваш эксперт по климатической технике</h3>
                 <div class="expert-title">Владелец Climate Hall, практикующий специалист с 2010 года</div>
                 <p>Лично подбираю оборудование и контролирую каждый монтаж. Веду Telegram-канал — делюсь разборами техники, сравнением брендов и советами по эксплуатации. Без рекламы, только экспертиза.</p>
-                <a href="https://t.me/climate_hall" class="btn-tg" target="_blank" rel="noopener noreferrer">📖 Telegram-канал о климатической технике</a>
+                <a href="https://t.me/climate_hall" data-goal="hp_telegram_click" class="btn-tg" target="_blank" rel="noopener noreferrer">📖 Telegram-канал о климатической технике</a>
                 <dl class="expert-stats">
                     <div><dt>С 2010</dt><dd>На рынке климата</dd></div>
-                    <div><dt>100+</dt><dd>Установок</dd></div>
+                    <div><dt>1000+</dt><dd>Установок</dd></div>
                     <div><dt>5 лет</dt><dd>Гарантия на оборудование</dd></div>
                 </dl>
             </div>
@@ -368,7 +373,7 @@
                         <li>Финальная сборка и проверка работоспособности</li>
                     </ul>
                     <div class="service-block-actions">
-                        <button type="button" class="btn btn-primary" data-modal>Записаться на ТО</button>
+                        <button type="button" class="btn btn-primary" data-modal data-goal="hp_cta_calc">Записаться на ТО</button>
                     </div>
                 </div>
             </div>
@@ -380,8 +385,8 @@
             <h2 class="section-title">Подпишитесь на наш блог</h2>
             <p class="mb3">Рассказываем обо всём самом важном в мире климатической техники</p>
             <div class="telegram-block-actions">
-                <a href="https://t.me/climate_hall" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">Telegram</a>
-                <a href="https://max.ru/id253811452201_biz" target="_blank" rel="noopener noreferrer" class="btn btn-max">МАКС</a>
+                <a href="https://t.me/climate_hall" data-goal="hp_telegram_click" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">Telegram</a>
+                <a href="https://max.ru/id253811452201_biz" data-goal="hp_max_click" target="_blank" rel="noopener noreferrer" class="btn btn-max">МАКС</a>
             </div>
             <ul class="blog-topics">
                 <li>Подбор мощности — почему слишком мощный кондиционер хуже слабого</li>
@@ -436,7 +441,7 @@
                         </p>
                         <p class="office-line">
                             <span class="office-label">Телефон</span>
-                            <a class="office-value" href="tel:+79143350675">+7 (914) 335-06-75</a>
+                            <a class="office-value" href="tel:+79143350675" data-goal="hp_phone_click">+7 (914) 335-06-75</a>
                         </p>
                         <div class="office-schedule">
                             <span class="office-label">График работы</span>
@@ -468,13 +473,13 @@
                     <span>Продажа, монтаж и обслуживание кондиционеров · Владивосток и край</span>
                 </div>
                 <div class="footer-contacts">
-                    <a href="tel:+79143350675">+7 (914) 335-06-75</a>
+                    <a href="tel:+79143350675" data-goal="hp_phone_click">+7 (914) 335-06-75</a>
                     <span aria-hidden="true">·</span>
-                    <a href="https://wa.me/79143350675" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <a href="https://wa.me/79143350675" data-goal="hp_telegram_click" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                     <span aria-hidden="true">·</span>
-                    <a href="https://t.me/climate_hall" target="_blank" rel="noopener noreferrer">Telegram</a>
+                    <a href="https://t.me/climate_hall" data-goal="hp_telegram_click" target="_blank" rel="noopener noreferrer">Telegram</a>
                     <span aria-hidden="true">·</span>
-                    <a href="https://max.ru/id253811452201_biz" target="_blank" rel="noopener noreferrer">МАКС</a>
+                    <a href="https://max.ru/id253811452201_biz" data-goal="hp_max_click" target="_blank" rel="noopener noreferrer">МАКС</a>
                 </div>
                 <p class="footer-other-services">
                     <strong>Другие услуги:</strong>
@@ -514,7 +519,7 @@
         <div class="modal" role="dialog" aria-modal="true">
             <button class="modal-close" id="modalClose" aria-label="Закрыть">&times;</button>
             <h2 class="form-title" id="modalTitle">Получить расчёт</h2>
-            <p class="form-subtitle">Подберём оборудование или услугу и назовём стоимость за 1 час</p>
+            <p class="form-subtitle">Подберём оборудование и услугу, стоимость монтажа назовём на замере</p>
             <form id="modalForm" class="contact-form">
                 <!-- Honeypot: скрытое поле от спам-ботов -->
                 <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
@@ -543,10 +548,21 @@
     </div>
 
     <!-- Floating mobile call button -->
-    <a href="tel:+79143350675" class="call-fab" aria-label="Позвонить в Climate Hall">
+    <a href="tel:+79143350675" data-goal="hp_phone_click" class="call-fab" aria-label="Позвонить в Climate Hall">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.24 1.02l-2.21 2.2z"/></svg>
     </a>
 
-    <script src="static/script.js?v=17"></script>
+    <script src="static/script.js?v=18"></script>
+<script src="/assistant-widget.js" defer></script>
+
+    <script>
+    // Все клики с data-goal -> одна цель в Метрике
+    document.addEventListener('click', function (e) {
+        var t = e.target.closest && e.target.closest('[data-goal]');
+        if (!t) return;
+        var g = t.getAttribute('data-goal');
+        if (g) { try { hpGoal(g); } catch (err) {} }
+    }, true);
+    </script>
 </body>
 </html>
